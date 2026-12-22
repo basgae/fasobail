@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 92px;
+    background-color: #FFFFFF;
+    color: #334155;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    overflow-x: clip;
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Focus visibility matching reference */
+:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.45);
+  outline-offset: 2px;
+}
+
+/* Hero subtle radial + grid backdrop */
+.hero-surface {
+  background:
+    radial-gradient(900px 420px at 85% 15%, rgba(14, 165, 233, 0.14), transparent 65%),
+    radial-gradient(700px 400px at 10% 0%, rgba(29, 78, 216, 0.08), transparent 60%),
+    linear-gradient(180deg, #F5F8FF 0%, #FFFFFF 100%);
+}
+
+.hero-grid-lines {
+  background-image:
+    linear-gradient(rgba(37, 99, 235, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 20%, #000 30%, transparent 100%);
+}
+
+/* Text gradient from reference */
+.text-brand-gradient {
+  background: linear-gradient(120deg, #1D4ED8, #0EA5E9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Primary button matching reference */
+.btn-brand-primary {
+  background: linear-gradient(135deg, #2563EB, #1D4ED8);
+  color: #FFFFFF;
+  box-shadow: 0 8px 20px -6px rgba(29, 78, 216, 0.45);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 220ms ease;
+}
+
+.btn-brand-primary:hover {
+  background: linear-gradient(135deg, #1D4ED8, #1E3A8A);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -8px rgba(29, 78, 216, 0.55);
+}
+
+.btn-brand-primary:active {
+  transform: translateY(1px);
+}
+
+.btn-brand-secondary {
+  background: #FFFFFF;
+  color: #1D4ED8;
+  border: 1px solid #DBEAFE;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+.btn-brand-secondary:hover {
+  background: #EFF6FF;
+  border-color: #3B82F6;
+  transform: translateY(-2px);
+}
+
+.btn-brand-white {
+  background: #FFFFFF;
+  color: #1E3A8A;
+  box-shadow: 0 10px 24px -8px rgba(10, 25, 49, 0.35);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease;
+}
+
+.btn-brand-white:hover {
+  background: #EFF6FF;
+  transform: translateY(-2px);
+}
+
+/* CTA Banner gradient */
+.cta-banner-bg {
+  background:
+    radial-gradient(500px 260px at 90% 10%, rgba(56, 189, 248, 0.35), transparent 65%),
+    linear-gradient(135deg, #0F274A 0%, #1D4ED8 100%);
+}
+
+/* Nav link animated underline */
+.nav-underline {
+  position: relative;
+}
+
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: #2563EB;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.nav-underline:hover::after {
+  transform: scaleX(1);
+}
+
+/* Diagnostic shuffler elastic bounce */
+.shuffler-card {
+  transition: transform 0.72s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.55s ease,
+    box-shadow 0.55s ease;
+}
+
+/* Live cursor blink */
+@keyframes blink-cursor {
+  0%, 48% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.animate-cursor-blink {
+  animation: blink-cursor 1s steps(1, end) infinite;
+}
+
+/* Subtle dot ping for live telemetry */
+@keyframes live-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.65); opacity: 0.35; }
+}
+
+.animate-live-pulse {
+  animation: live-pulse 1.8s ease-in-out infinite;
+}
+
+/* Dashboard progress bar fill */
+@keyframes progress-grow {
+  from { width: 0%; }
+  to { width: 96%; }
+}
+
+.animate-progress-grow {
+  animation: progress-grow 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Modal entrance */
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modal-in 220ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
